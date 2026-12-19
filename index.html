@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Password — Encrypted Local Vault</title>
+<meta name="description" content="A local, encrypted, offline password manager. AES-256-GCM. Zero cloud. Zero tracking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Segoe UI', Inter, -apple-system, sans-serif;
+    background:#06060a; color:#e6e9f0; overflow-x:hidden; min-height:100vh;
+  }
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(139,92,246,.2), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(45,226,166,.18), transparent 50%);
+    animation:bgShift 15s ease-in-out infinite;
+  }
+  @keyframes bgShift { 0%,100% { opacity:1; } 50% { opacity:.7; } }
+
+  .wrap { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 0; position:relative; z-index:10;
+  }
+  .nav-brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:2px; font-size:14px; text-transform:uppercase; }
+  .nav-brand .mark {
+    width:36px; height:36px; border-radius:10px;
+    background:linear-gradient(135deg,#8b5cf6,#2de2a6);
+    display:flex; align-items:center; justify-content:center; font-size:16px;
+    box-shadow:0 0 20px rgba(139,92,246,.6);
+  }
+  .nav-links { display:flex; gap:24px; }
+  .nav-links a { color:#8b92a5; text-decoration:none; font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:600; transition:.2s; }
+  .nav-links a:hover { color:#a78bfa; }
+
+  .hero { text-align:center; padding:80px 0 60px; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.3);
+    padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase; color:#a78bfa; margin-bottom:24px;
+  }
+  .hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:#2de2a6; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+  .hero h1 {
+    font-size:clamp(38px, 6vw, 72px); font-weight:900; letter-spacing:-1px; line-height:1.1;
+    background:linear-gradient(120deg,#fff 20%,#a78bfa 50%,#2de2a6 80%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:20px;
+  }
+  .hero p { font-size:clamp(15px, 1.8vw, 19px); color:#8b92a5; max-width:640px; margin:0 auto 36px; line-height:1.6; }
+  .hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-hero {
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg,#8b5cf6,#6366f1); color:#fff;
+    padding:14px 28px; border-radius:12px; font-size:13px; font-weight:800;
+    letter-spacing:1.5px; text-transform:uppercase; text-decoration:none;
+    box-shadow:0 10px 30px rgba(139,92,246,.4); transition:.25s;
+  }
+  .btn-hero:hover { transform:translateY(-3px); box-shadow:0 16px 45px rgba(139,92,246,.6); }
+  .btn-hero.secondary {
+    background:rgba(20,22,32,.9); border:1px solid rgba(255,255,255,.1); color:#e6e9f0;
+    box-shadow:none;
+  }
+  .btn-hero.secondary:hover { border-color:rgba(45,226,166,.4); box-shadow:0 0 20px rgba(45,226,166,.2); }
+
+  .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; padding:60px 0; }
+  .feature {
+    background:rgba(14,15,22,.85); backdrop-filter: blur(20px);
+    border:1px solid rgba(255,255,255,.06); border-radius:20px; padding:28px;
+    transition:.3s; position:relative; overflow:hidden;
+  }
+  .feature::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, #8b5cf6, transparent);
+    opacity:0; transition:.3s;
+  }
+  .feature:hover { transform:translateY(-5px); border-color:rgba(139,92,246,.35); }
+  .feature:hover::before { opacity:1; }
+  .feature-icon {
+    width:52px; height:52px; border-radius:14px;
+    background:linear-gradient(135deg, rgba(139,92,246,.2), rgba(45,226,166,.15));
+    border:1px solid rgba(139,92,246,.35);
+    display:flex; align-items:center; justify-content:center; font-size:24px;
+    margin-bottom:18px; box-shadow:0 0 24px rgba(139,92,246,.25);
+  }
+  .feature h3 { font-size:15px; font-weight:800; letter-spacing:.5px; margin-bottom:10px; }
+  .feature p { font-size:13px; color:#8b92a5; line-height:1.6; }
+
+  .section-title { text-align:center; padding:40px 0 20px; }
+  .section-title h2 {
+    font-size:clamp(28px, 4vw, 42px); font-weight:900;
+    background:linear-gradient(120deg,#fff,#a78bfa);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:12px;
+  }
+  .section-title p { color:#8b92a5; font-size:15px; }
+
+  .tech-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px; padding:30px 0 60px; }
+  .tech-item {
+    background:rgba(14,15,22,.85); border:1px solid rgba(255,255,255,.06);
+    border-radius:14px; padding:20px; text-align:center; transition:.25s;
+  }
+  .tech-item:hover { border-color:rgba(45,226,166,.3); transform:translateY(-3px); }
+  .tech-item .v { font-size:20px; font-weight:900; color:#2de2a6; margin-bottom:6px; }
+  .tech-item .l { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:#6b7280; font-weight:600; }
+
+  .cta-section {
+    background:rgba(14,15,22,.85); backdrop-filter: blur(20px);
+    border:1px solid rgba(139,92,246,.25); border-radius:24px;
+    padding:60px 40px; text-align:center; margin:60px 0;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9), 0 0 80px rgba(139,92,246,.15);
+  }
+  .cta-section h2 { font-size:clamp(24px, 3vw, 34px); font-weight:900; margin-bottom:14px; }
+  .cta-section p { color:#8b92a5; margin-bottom:28px; font-size:15px; }
+
+  footer {
+    text-align:center; padding:60px 0 40px; color:#4b5563;
+    font-size:12px; border-top:1px solid rgba(255,255,255,.05);
+    margin-top:40px;
+  }
+  footer a { color:#a78bfa; text-decoration:none; }
+  footer a:hover { color:#2de2a6; }
+  footer .heart { color:#ef4444; display:inline-block; animation:beat 1.2s infinite; }
+  @keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.2); } }
+
+  @media (max-width: 640px) {
+    .nav-links { display:none; }
+    .hero { padding:50px 0 40px; }
+    .cta-section { padding:40px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="nav-brand"><div class="mark">🔐</div> Master Password</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/morteza-sayadi/master-password" target="_blank">GitHub</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">🔒 v1.0.0 · Now Available</div>
+    <h1>Your passwords.<br>Your computer.<br>Your rules.</h1>
+    <p>A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.</p>
+    <div class="hero-cta">
+      <a class="btn-hero" href="https://github.com/morteza-sayadi/master-password/releases/latest" target="_blank">⬇ Download for Windows</a>
+      <a class="btn-hero secondary" href="https://github.com/morteza-sayadi/master-password" target="_blank">⭐ View on GitHub</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature">
+      <div class="feature-icon">🔐</div>
+      <h3>Military-Grade Encryption</h3>
+      <p>AES-256-GCM authenticated encryption with PBKDF2-SHA256 key derivation (390,000 iterations). Your passwords are unreadable — even if someone steals the file.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <h3>Beautiful Modern UI</h3>
+      <p>A cyber-themed interface with smooth animations, a real-time security gauge, and a clean card-based layout. Because security tools can be pretty too.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Smart Security Score</h3>
+      <p>Instantly see which passwords are strong, medium, or weak. Fix them with the built-in generator or update them on the spot.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>Built-in Generator</h3>
+      <p>Generate cryptographically random passwords up to 64 characters. No external tools. No sketchy websites.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💾</div>
+      <h3>Encrypted Backups</h3>
+      <p>Export your entire vault as a single encrypted JSON file. Import it on another machine. Move it to a USB drive. It's your data — take it anywhere.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔄</div>
+      <h3>Update Checker</h3>
+      <p>Built-in version check against GitHub releases. Get notified the moment a new version is available — no browser needed.</p>
+    </div>
+  </section>
+
+  <div class="section-title" id="security">
+    <h2>Under the Hood</h2>
+    <p>Real cryptography, not marketing buzzwords</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-item"><div class="v">AES-256-GCM</div><div class="l">Cipher</div></div>
+    <div class="tech-item"><div class="v">PBKDF2</div><div class="l">Key Derivation</div></div>
+    <div class="tech-item"><div class="v">390,000</div><div class="l">KDF Iterations</div></div>
+    <div class="tech-item"><div class="v">100%</div><div class="l">Offline</div></div>
+    <div class="tech-item"><div class="v">0</div><div class="l">Cloud Calls</div></div>
+    <div class="tech-item"><div class="v">1 File</div><div class="l">Local Vault</div></div>
+  </div>
+
+  <div class="cta-section" id="download">
+    <h2>Ready to take back your passwords?</h2>
+    <p>Download Master Password v1.0.0 for Windows and start using a password manager that respects your privacy.</p>
+    <div class="hero-cta">
+      <a class="btn-hero" href="https://github.com/morteza-sayadi/master-password/releases/latest" target="_blank">⬇ Download Setup.exe</a>
+      <a class="btn-hero secondary" href="https://github.com/morteza-sayadi/master-password" target="_blank">📖 Documentation</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built with <span class="heart">❤</span> by <a href="https://github.com/morteza-sayadi" target="_blank">Morteza Sayadi</a></p>
+    <p style="margin-top:8px;">Master Password v1.0.0 · MIT License · No cloud, no tracking, no nonsense.</p>
+  </footer>
+</div>
+</body>
+</html>
