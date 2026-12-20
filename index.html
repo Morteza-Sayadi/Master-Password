@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master Password — Local Encrypted Vault</title>
-<meta name="description" content="A local, encrypted, offline password manager. AES-256-GCM. Zero cloud. Zero tracking.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<meta name="description" content="A local, encrypted, offline password manager. AES-256-GCM. Zero cloud. Zero tracking. By Morteza Sayadi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232de2a6' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -29,7 +29,7 @@
     mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
   }
   @keyframes bgShift { 0%,100% { opacity:1; } 50% { opacity:.7; } }
-
+  svg { display:inline-block; vertical-align:middle; }
   .wrap { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 24px; }
 
   nav {
@@ -41,14 +41,11 @@
   .nav-brand .mark {
     width:36px; height:36px; border-radius:10px;
     background:linear-gradient(135deg,#8b5cf6,#2de2a6);
-    display:flex; align-items:center; justify-content:center; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
     box-shadow:0 0 20px rgba(139,92,246,.6);
-    animation:glowPulse 3s ease-in-out infinite;
+    color:#06060a;
   }
-  @keyframes glowPulse {
-    0%,100% { box-shadow:0 0 20px rgba(139,92,246,.6); }
-    50% { box-shadow:0 0 32px rgba(139,92,246,.9); }
-  }
+  .nav-brand .mark svg { width:18px; height:18px; }
   .nav-links { display:flex; gap:24px; align-items:center; }
   .nav-links a {
     color:#8b92a5; text-decoration:none; font-size:12px; letter-spacing:1px;
@@ -74,7 +71,6 @@
     background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.3);
     padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700;
     letter-spacing:1.5px; text-transform:uppercase; color:#a78bfa; margin-bottom:24px;
-    animation:fadeInUp .6s ease both;
   }
   html[dir="rtl"] .hero-badge { letter-spacing:0; }
   .hero-badge::before {
@@ -82,31 +78,20 @@
     animation:pulse 2s infinite;
   }
   @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
-  @keyframes fadeInUp {
-    from { opacity:0; transform:translateY(20px); }
-    to { opacity:1; transform:translateY(0); }
-  }
   .hero h1 {
     font-size:clamp(38px, 6vw, 72px); font-weight:900; letter-spacing:-1px; line-height:1.1;
     background:linear-gradient(120deg,#fff 20%,#a78bfa 50%,#2de2a6 80%);
     background-size:200% auto;
     -webkit-background-clip:text; background-clip:text; color:transparent;
     margin-bottom:20px;
-    animation:fadeInUp .6s ease .1s both, gradientMove 4s ease infinite;
+    animation:gradientMove 4s ease infinite;
   }
-  @keyframes gradientMove {
-    0%,100% { background-position:0% center; }
-    50% { background-position:100% center; }
-  }
+  @keyframes gradientMove { 0%,100% { background-position:0% center; } 50% { background-position:100% center; } }
   .hero p {
     font-size:clamp(15px, 1.8vw, 19px); color:#8b92a5;
     max-width:640px; margin:0 auto 36px; line-height:1.6;
-    animation:fadeInUp .6s ease .2s both;
   }
-  .hero-cta {
-    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
-    animation:fadeInUp .6s ease .3s both;
-  }
+  .hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
   .btn-hero {
     display:inline-flex; align-items:center; gap:10px;
     background:linear-gradient(135deg,#8b5cf6,#6366f1); color:#fff;
@@ -140,6 +125,10 @@
     opacity:0; transform:translateY(20px);
   }
   .feature.visible { animation:fadeInUp .6s ease both; }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
   .feature::before {
     content:''; position:absolute; top:0; left:0; right:0; height:2px;
     background:linear-gradient(90deg, transparent, #8b5cf6, transparent);
@@ -151,11 +140,12 @@
     width:52px; height:52px; border-radius:14px;
     background:linear-gradient(135deg, rgba(139,92,246,.2), rgba(45,226,166,.15));
     border:1px solid rgba(139,92,246,.35);
-    display:flex; align-items:center; justify-content:center; font-size:24px;
+    display:flex; align-items:center; justify-content:center;
     margin-bottom:18px; box-shadow:0 0 24px rgba(139,92,246,.25);
-    transition:.3s;
+    transition:.3s; color:#a78bfa;
   }
-  .feature:hover .feature-icon { transform:scale(1.1) rotate(-5deg); }
+  .feature-icon svg { width:24px; height:24px; }
+  .feature:hover .feature-icon { transform:scale(1.1); }
   .feature h3 { font-size:15px; font-weight:800; letter-spacing:.5px; margin-bottom:10px; }
   html[dir="rtl"] .feature h3 { letter-spacing:0; }
   .feature p { font-size:13px; color:#8b92a5; line-height:1.6; }
@@ -211,12 +201,9 @@
   }
   footer a { color:#a78bfa; text-decoration:none; transition:.2s; }
   footer a:hover { color:#2de2a6; }
-  footer .heart {
-    color:#ef4444; display:inline-block; animation:beat 1.2s infinite;
-  }
-  @keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.2); } }
   footer .author {
     font-size:14px; color:#8b92a5; margin-bottom:8px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
   }
   footer .author b { color:#a78bfa; }
 
@@ -234,7 +221,7 @@
 <div class="wrap">
   <nav>
     <div class="nav-brand">
-      <div class="mark">🔐</div>
+      <div class="mark" id="brandMark"></div>
       <span data-i18n="brand">Master Password</span>
     </div>
     <div class="nav-links">
@@ -244,57 +231,51 @@
       <a href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="nav_github">GitHub</a>
       <div class="lang-switch">
         <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btnFa" onclick="setLang('fa')">فا</button>
+        <button class="lang-btn" id="btnFa" onclick="setLang('fa')">FA</button>
       </div>
     </div>
   </nav>
 
   <section class="hero">
-    <div class="hero-badge" data-i18n="hero_badge">🔒 v1.0.0 · Now Available</div>
+    <div class="hero-badge" data-i18n="hero_badge">v1.1.0 - Now Available</div>
     <h1 data-i18n="hero_title">Your passwords.<br>Your computer.<br>Your rules.</h1>
-    <p data-i18n="hero_sub">
-      A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.
-    </p>
+    <p data-i18n="hero_sub">A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.</p>
     <div class="hero-cta">
-      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_V1/MasterPassword-Setup.exe" target="_blank" data-i18n="hero_download">
-        ⬇ Download for Windows
-      </a>
-      <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="hero_github">
-        ⭐ View on GitHub
-      </a>
+      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/latest" target="_blank" data-i18n="hero_download">Download for Windows</a>
+      <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="hero_github">View on GitHub</a>
     </div>
   </section>
 
   <section class="features" id="features">
     <div class="feature fade-in">
-      <div class="feature-icon">🔐</div>
+      <div class="feature-icon" data-icon="lock"></div>
       <h3 data-i18n="feat1_title">Military-Grade Encryption</h3>
       <p data-i18n="feat1_desc">AES-256-GCM authenticated encryption with PBKDF2-SHA256 key derivation (390,000 iterations). Your passwords are unreadable — even if someone steals the file.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon">🎨</div>
-      <h3 data-i18n="feat2_title">Beautiful Modern UI</h3>
-      <p data-i18n="feat2_desc">A cyber-themed interface with smooth animations, a real-time security gauge, and a clean card-based layout. Because security tools can be pretty too.</p>
+      <div class="feature-icon" data-icon="palette"></div>
+      <h3 data-i18n="feat2_title">Modern Cyber UI</h3>
+      <p data-i18n="feat2_desc">A dark cyber-themed interface with smooth animations, a live security gauge, and a clean card-based layout. No emoji — pure SVG icons.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon">📊</div>
+      <div class="feature-icon" data-icon="chart"></div>
       <h3 data-i18n="feat3_title">Smart Security Score</h3>
       <p data-i18n="feat3_desc">Instantly see which passwords are strong, medium, or weak. Fix them with the built-in generator or update them on the spot.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon">⚡</div>
+      <div class="feature-icon" data-icon="bolt"></div>
       <h3 data-i18n="feat4_title">Built-in Generator</h3>
       <p data-i18n="feat4_desc">Generate cryptographically random passwords up to 64 characters. No external tools. No sketchy websites.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon">💾</div>
-      <h3 data-i18n="feat5_title">Encrypted Backups</h3>
-      <p data-i18n="feat5_desc">Export your entire vault as a single encrypted JSON file. Import it on another machine. Move it to a USB drive. It's your data — take it anywhere.</p>
+      <div class="feature-icon" data-icon="save"></div>
+      <h3 data-i18n="feat5_title">Trash and Favorites</h3>
+      <p data-i18n="feat5_desc">Soft delete with restore. Star your most important credentials. Sort by name, date, or strength. Filter favorites instantly.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon">🌐</div>
+      <div class="feature-icon" data-icon="globe"></div>
       <h3 data-i18n="feat6_title">Two Languages</h3>
-      <p data-i18n="feat6_desc">Full English and Persian (فارسی) support with RTL layout. Switch anytime — your choice is remembered.</p>
+      <p data-i18n="feat6_desc">Full English and Persian support with RTL layout. Switch anytime — your choice is remembered.</p>
     </div>
   </section>
 
@@ -313,29 +294,35 @@
 
   <div class="cta-section fade-in" id="download">
     <h2 data-i18n="cta_title">Ready to take back your passwords?</h2>
-    <p data-i18n="cta_sub">Download Master Password v1.0.0 for Windows and start using a password manager that respects your privacy.</p>
+    <p data-i18n="cta_sub">Download Master Password v1.1.0 for Windows and start using a password manager that respects your privacy.</p>
     <div class="hero-cta">
-      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/latest" target="_blank" data-i18n="cta_download">
-        ⬇ Download Setup.exe
-      </a>
-      <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="cta_docs">
-        📖 Documentation
-      </a>
+      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/latest" target="_blank" data-i18n="cta_download">Download Setup.exe</a>
+      <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="cta_docs">Documentation</a>
     </div>
   </div>
 
   <footer>
     <p class="author">
-      <span data-i18n="footer_built">Built with</span>
-      <span class="heart">❤</span>
+      <span data-i18n="footer_app">Master Password App</span>
       <span data-i18n="footer_by">by</span>
       <a href="https://github.com/Morteza-Sayadi" target="_blank"><b>Morteza Sayadi</b></a>
+      <span>|</span>
+      <span>MIT License</span>
     </p>
-    <p data-i18n="footer_sub">Master Password v1.0.0 · Proprietary License · No cloud, no tracking, no nonsense.</p>
+    <p data-i18n="footer_sub">v1.1.0 - No cloud, no tracking, no nonsense.</p>
   </footer>
 </div>
 
 <script>
+const SVG_ICONS = {
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 22a5 5 0 0 1 0-10"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+};
+
 const I18N = {
   en: {
     brand: "Master Password",
@@ -343,23 +330,23 @@ const I18N = {
     nav_security: "Security",
     nav_download: "Download",
     nav_github: "GitHub",
-    hero_badge: "🔒 v1.0.0 · Now Available",
+    hero_badge: "v1.1.0 - Now Available",
     hero_title: "Your passwords.<br>Your computer.<br>Your rules.",
     hero_sub: "A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.",
-    hero_download: "⬇ Download for Windows",
-    hero_github: "⭐ View on GitHub",
+    hero_download: "Download for Windows",
+    hero_github: "View on GitHub",
     feat1_title: "Military-Grade Encryption",
     feat1_desc: "AES-256-GCM authenticated encryption with PBKDF2-SHA256 key derivation (390,000 iterations). Your passwords are unreadable — even if someone steals the file.",
-    feat2_title: "Beautiful Modern UI",
-    feat2_desc: "A cyber-themed interface with smooth animations, a real-time security gauge, and a clean card-based layout. Because security tools can be pretty too.",
+    feat2_title: "Modern Cyber UI",
+    feat2_desc: "A dark cyber-themed interface with smooth animations, a live security gauge, and a clean card-based layout. No emoji — pure SVG icons.",
     feat3_title: "Smart Security Score",
     feat3_desc: "Instantly see which passwords are strong, medium, or weak. Fix them with the built-in generator or update them on the spot.",
     feat4_title: "Built-in Generator",
     feat4_desc: "Generate cryptographically random passwords up to 64 characters. No external tools. No sketchy websites.",
-    feat5_title: "Encrypted Backups",
-    feat5_desc: "Export your entire vault as a single encrypted JSON file. Import it on another machine. Move it to a USB drive. It's your data — take it anywhere.",
+    feat5_title: "Trash and Favorites",
+    feat5_desc: "Soft delete with restore. Star your most important credentials. Sort by name, date, or strength. Filter favorites instantly.",
     feat6_title: "Two Languages",
-    feat6_desc: "Full English and Persian (فارسی) support with RTL layout. Switch anytime — your choice is remembered.",
+    feat6_desc: "Full English and Persian support with RTL layout. Switch anytime — your choice is remembered.",
     sec_title: "Under the Hood",
     sec_sub: "Real cryptography, not marketing buzzwords",
     tech_cipher: "Cipher",
@@ -369,12 +356,12 @@ const I18N = {
     tech_cloud: "Cloud Calls",
     tech_vault: "Local Vault",
     cta_title: "Ready to take back your passwords?",
-    cta_sub: "Download Master Password v1.0.0 for Windows and start using a password manager that respects your privacy.",
-    cta_download: "⬇ Download Setup.exe",
-    cta_docs: "📖 Documentation",
-    footer_built: "Built with",
+    cta_sub: "Download Master Password v1.1.0 for Windows and start using a password manager that respects your privacy.",
+    cta_download: "Download Setup.exe",
+    cta_docs: "Documentation",
+    footer_app: "Master Password App",
     footer_by: "by",
-    footer_sub: "Master Password v1.0.0 · Proprietary License · No cloud, no tracking, no nonsense."
+    footer_sub: "v1.1.0 - No cloud, no tracking, no nonsense."
   },
   fa: {
     brand: "Master Password",
@@ -382,21 +369,21 @@ const I18N = {
     nav_security: "امنیت",
     nav_download: "دانلود",
     nav_github: "گیت‌هاب",
-    hero_badge: "🔒 نسخه ۱.۰.۰ · اکنون موجود است",
+    hero_badge: "نسخه ۱.۱.۰ - اکنون موجود است",
     hero_title: "رمزهای عبورت.<br>کامپیوتر خودت.<br>قوانین خودت.",
     hero_sub: "یک مدیر رمز عبور محلی، رمزنگاری‌شده و کاملاً آفلاین برای کسانی که واقعاً به زندگی دیجیتال خود اهمیت می‌دهند. بدون ابر، بدون ردیابی، بدون سازش.",
-    hero_download: "⬇ دانلود برای ویندوز",
-    hero_github: "⭐ مشاهده در گیت‌هاب",
+    hero_download: "دانلود برای ویندوز",
+    hero_github: "مشاهده در گیت‌هاب",
     feat1_title: "رمزنگاری در سطح نظامی",
     feat1_desc: "رمزنگاری احراز هویت‌شده AES-256-GCM با مشتق‌سازی کلید PBKDF2-SHA256 (۳۹۰,۰۰۰ تکرار). رمزهای شما غیرقابل خواندن هستند — حتی اگر کسی فایل را بدزدد.",
-    feat2_title: "رابط کاربری مدرن و زیبا",
-    feat2_desc: "یک رابط سایبری با انیمیشن‌های نرم، نشانگر زنده امنیت، و چیدمان کارتی تمیز. چون ابزارهای امنیتی هم می‌توانند زیبا باشند.",
+    feat2_title: "رابط کاربری مدرن سایبری",
+    feat2_desc: "یک رابط تیره سایبری با انیمیشن‌های نرم، نشانگر زنده امنیت، و چیدمان کارتی تمیز. بدون ایموجی — فقط آیکون‌های SVG.",
     feat3_title: "امتیاز امنیت هوشمند",
     feat3_desc: "در یک نگاه ببینید کدام رمزها قوی، متوسط یا ضعیف هستند. با تولیدکننده داخلی اصلاحشان کنید یا همان‌جا به‌روزشان کنید.",
     feat4_title: "تولیدکننده داخلی",
     feat4_desc: "رمزهای عبور تصادفی رمزنگاری‌شده تا ۶۴ کاراکتر تولید کنید. بدون ابزار خارجی. بدون وب‌سایت‌های مشکوک.",
-    feat5_title: "پشتیبان‌گیری رمزنگاری‌شده",
-    feat5_desc: "کل گاوصندوق خود را به‌صورت یک فایل JSON رمزنگاری‌شده صادر کنید. روی دستگاه دیگر وارد کنید. روی فلش USB ببرید. داده شماست — هر جا بخواهید ببرید.",
+    feat5_title: "سطل زباله و علاقه‌مندی‌ها",
+    feat5_desc: "حذف نرم با امکان بازیابی. رمزهای مهم را ستاره‌دار کنید. بر اساس نام، تاریخ یا قدرت مرتب کنید. فیلتر علاقه‌مندی‌ها فوری.",
     feat6_title: "دو زبانه",
     feat6_desc: "پشتیبانی کامل انگلیسی و فارسی با چیدمان راست‌به‌چپ. هر زمان بخواهید عوض کنید — انتخاب شما ذخیره می‌شود.",
     sec_title: "زیر کاپوت",
@@ -408,12 +395,12 @@ const I18N = {
     tech_cloud: "تماس ابری",
     tech_vault: "گاوصندوق محلی",
     cta_title: "آماده‌اید رمزهایتان را پس بگیرید؟",
-    cta_sub: "Master Password نسخه ۱.۰.۰ را برای ویندوز دانلود کنید و از مدیر رمز عبوری استفاده کنید که به حریم خصوصی شما احترام می‌گذارد.",
-    cta_download: "⬇ دانلود Setup.exe",
-    cta_docs: "📖 مستندات",
-    footer_built: "ساخته‌شده با",
+    cta_sub: "Master Password نسخه ۱.۱.۰ را برای ویندوز دانلود کنید و از مدیر رمز عبوری استفاده کنید که به حریم خصوصی شما احترام می‌گذارد.",
+    cta_download: "دانلود Setup.exe",
+    cta_docs: "مستندات",
+    footer_app: "Master Password App",
     footer_by: "توسط",
-    footer_sub: "Master Password نسخه ۱.۰.۰ · لایسنس اختصاصی · بدون ابر، بدون ردیابی، بدون مزخرفات."
+    footer_sub: "نسخه ۱.۱.۰ - بدون ابر، بدون ردیابی، بدون مزخرفات."
   }
 };
 
@@ -446,6 +433,12 @@ function setLang(lang) {
   applyLang();
 }
 
+document.getElementById('brandMark').innerHTML = SVG_ICONS.lock;
+document.querySelectorAll('[data-icon]').forEach(el => {
+  const name = el.getAttribute('data-icon');
+  if (SVG_ICONS[name]) el.innerHTML = SVG_ICONS[name];
+});
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -455,9 +448,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-document.querySelectorAll('.fade-in, .feature, .tech-item').forEach(el => {
-  observer.observe(el);
-});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 applyLang();
 </script>
