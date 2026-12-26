@@ -1,5 +1,6 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "url": "https://github.com/Morteza-Sayadi/Master-Password/releases/latest",
-  "notes": "v1.1.0 — Copy username/password, Trash/Undo, Favorites, Sort & Filter, Auto-icon, Strength meter, Reveal animation, About section"
+  "download_url": "https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.1/MasterPassword-Setup.exe",
+  "notes": "v1.1.1 - URL + Open Site, Duplicate Detection, Last Modified, Recovery, Auto Update"
 }
