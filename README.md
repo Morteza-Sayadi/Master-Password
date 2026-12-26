@@ -7,9 +7,9 @@
 A local, encrypted, offline password manager built for people who actually care about their digital lives.
 No cloud. No tracking. No compromises.
 
-**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License · **v1.1.0**
+**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License · **v1.1.1**
 
-[![Version](https://img.shields.io/badge/version-1.1.0-8b5cf6?style=for-the-badge)](https://github.com/Morteza-Sayadi/Master-Password/releases)
+[![Version](https://img.shields.io/badge/version-1.1.1-8b5cf6?style=for-the-badge)](https://github.com/Morteza-Sayadi/Master-Password/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
 [![Encryption](https://img.shields.io/badge/AES--256--GCM-encrypted-2de2a6?style=for-the-badge&logo=letsencrypt&logoColor=white)]()
 [![Offline](https://img.shields.io/badge/100%25-offline-a78bfa?style=for-the-badge)]()
@@ -29,9 +29,9 @@ Most password managers want your data on their servers. Master Password doesn't.
 |---|---|
 | **Local by design** | Your passwords never leave your computer. No cloud, no sync, no telemetry. |
 | **Real cryptography** | AES-256-GCM authenticated encryption with PBKDF2-SHA256 (390,000 iterations). |
-| **Zero knowledge** | The app never stores your master password. If you forget it, nobody can recover it. |
+| **Recovery code** | A 24-character recovery code lets you recover if you forget your master password. |
 | **One file vault** | Everything lives in a single encrypted JSON file. Easy to back up anywhere. |
-| **Beautiful interface** | A modern cyber-themed UI with smooth animations and pure SVG icons. |
+| **Auto update** | Built-in update checker with one-click download and install. |
 | **Bilingual** | Full English and Persian support with automatic RTL layout. |
 
 ---
@@ -42,20 +42,25 @@ Most password managers want your data on their servers. Master Password doesn't.
 |---|---|
 | Local encrypted vault | AES-256-GCM, PBKDF2-SHA256 (390k iterations) |
 | Master password | Only one password to remember — ever |
+| Recovery code | 24-character code in a separate `recovery.json` file |
 | Add / Edit / Delete | Full credential management |
-| Live search | Filter by site, username, or category |
+| URL + Open Site | Store a URL and open it in one click |
+| Live search | Search by site, user, category, or URL |
+| Duplicate detection | Warns when a password is already used |
 | Password generator | Configurable length, cryptographically random |
 | Security score gauge | Circular gauge showing overall vault strength |
 | Categories and notes | Organize your credentials your way |
 | Copy user / copy pass | Separate one-click buttons |
 | Trash with restore | Soft delete — recover any deleted credential |
 | Favorites | Star important credentials, filter them in one click |
-| Sort and filter | Sort by name, date, or strength |
+| Sort and filter | Sort by name, date, last modified, or strength |
 | Auto-icon detection | Automatic SVG icons based on site |
 | Strength meter | Colored bar and label under every card |
+| Last modified | Shows when each credential was last changed |
 | Reveal animation | Cinematic reveal with typewriter effect and 5s countdown |
 | Encrypted backups | Export and import vault files |
 | Master rotation | Change your master password anytime |
+| Auto update | Download and install new versions from inside the app |
 | Update checker | Reads `version.json` for new releases |
 | Two languages | English and Persian with RTL support |
 | Zero emoji | Clean inline SVG icons everywhere |
@@ -69,7 +74,7 @@ Head to the [**Releases**](https://github.com/Morteza-Sayadi/Master-Password/rel
 | File | Description |
 |---|---|
 | **`MasterPassword-Setup.exe`** | Windows installer (recommended) |
-| `MasterPassword.exe` | Portable single executable |
+| `MasterPassword.zip` | Portable folder with `_internal` |
 
 **Requirements:** Windows 10 or 11 · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
@@ -82,10 +87,30 @@ No Python required. No dependencies. Just download, double-click, and start.
 1. Run the installer
 2. Open **Master Password**
 3. Create your master password (minimum 6 characters)
-4. Start adding credentials
+4. Save your **Recovery Code** — it's the only way to recover
+5. Start adding credentials
 
-> **There is no password recovery.**
-> If you forget your master password, your data is permanently unrecoverable. That's not a bug — that's the point.
+> **No password recovery without the code.**
+> If you lose both your master password and the recovery code, your data is permanently unrecoverable. That's not a bug — that's the point.
+
+---
+
+## Recovery
+
+A 24-character recovery code is generated on setup and stored in a separate file at `%USERPROFILE%\.master_password\recovery.json`.
+
+If you forget your master password:
+
+1. Click **Forgot password?** on the login screen
+2. Enter your recovery code
+3. Set a new master password
+4. Save the new recovery code
+
+---
+
+## Auto Update
+
+Open **Settings → Update Checker → Check for Updates**. If a new version is available, click **Download & Install Update**. The app downloads the installer, launches it silently, and closes.
 
 ---
 
@@ -99,7 +124,8 @@ No Python required. No dependencies. Just download, double-click, and start.
 | **Salt** | 16 bytes, random per vault |
 | **Nonce** | 12 bytes, random per encryption |
 | **Vault file** | `%USERPROFILE%\.master_password\vault.json` |
-| **Network** | Zero. Everything stays on your machine. |
+| **Recovery file** | `%USERPROFILE%\.master_password\recovery.json` |
+| **Network** | Zero (except optional update check) |
 
 Every credential is encrypted before it touches disk. The decryption key exists only in RAM while the vault is unlocked. When you lock the app, the key is wiped.
 
@@ -114,13 +140,17 @@ Every credential is encrypted before it touches disk. The decryption key exists 
 
 ---
 
-## Update Checker
-
-Open **Settings → Update Checker** and click **Check for Updates**. The app reads `version.json` from this repository and tells you if a newer version is available.
-
----
-
 ## Changelog
+
+### v1.1.1
+- URL field + Open Site button
+- Duplicate password detection with "Save Anyway"
+- Last modified timestamp and sort option
+- Better search bar with clear button and URL search
+- Recovery code in a separate `recovery.json` file
+- Auto update: download and install from inside the app
+- `_internal` packaging for faster startup and fewer antivirus issues
+- Fixed Show/Edit button labels
 
 ### v1.1.0
 - Copy username and password separately
@@ -183,7 +213,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 یک مدیر رمز عبور محلی، رمزنگاری‌شده و کاملاً آفلاین برای کسانی که واقعاً به زندگی دیجیتال خود اهمیت می‌دهند.
 بدون ابر. بدون ردیابی. بدون سازش.
 
-**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)** · لایسنس MIT · **نسخه ۱.۱.۰**
+**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)** · لایسنس MIT · **نسخه ۱.۱.۱**
 
 [English](#master-password) · **فارسی**
 
@@ -197,10 +227,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 |---|---|
 | **طراحی محلی** | رمزهای عبور هرگز از کامپیوترت خارج نمی‌شوند. بدون ابر، بدون همگام‌سازی، بدون ردیابی. |
 | **رمزنگاری واقعی** | رمزنگاری احراز هویت‌شده AES-256-GCM با مشتق‌سازی کلید PBKDF2-SHA256 (۳۹۰,۰۰۰ تکرار). |
-| **بدون دانش صفر** | برنامه هرگز رمز عبور اصلی را ذخیره نمی‌کند. اگر فراموشش کنی، هیچ‌کس نمی‌تواند بازیابی‌اش کند. |
-| **یک فایل گاوصندوق** | همه‌چیز در یک فایل JSON رمزنگاری‌شده است. پشتیبان‌گیری از هر جای دیگر آسان است. |
-| **رابط کاربری زیبا** | یک رابط مدرن سایبری با انیمیشن‌های نرم و آیکون‌های SVG خالص. |
-| **دو زبانه** | پشتیبانی کامل انگلیسی و فارسی با چیدمان خودکار راست‌به‌چپ. |
+| **کد بازیابی** | کد ۲۴ کاراکتری که اگر رمز اصلی را فراموش کردی، بازیابی می‌کند. |
+| **یک فایل گاوصندوق** | همه‌چیز در یک فایل JSON رمزنگاری‌شده است. پشتیبان‌گیری آسان. |
+| **به‌روزرسانی خودکار** | بررسی و دانلود و نصب نسخه جدید از داخل برنامه. |
+| **دو زبانه** | پشتیبانی کامل انگلیسی و فارسی با چیدمان راست‌به‌چپ. |
 
 ---
 
@@ -210,20 +240,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 |---|---|
 | گاوصندوق محلی رمزنگاری‌شده | AES-256-GCM، PBKDF2-SHA256 (۳۹۰ هزار تکرار) |
 | رمز عبور اصلی | فقط یک رمز برای یادآوری — همیشه |
+| کد بازیابی | کد ۲۴ کاراکتری در فایل جداگانه `recovery.json` |
 | افزودن / ویرایش / حذف | مدیریت کامل رمزها |
-| جستجوی زنده | فیلتر بر اساس نام سایت، نام کاربری یا دسته‌بندی |
+| URL + باز کردن سایت | آدرس ذخیره کن و با یک کلیک باز کن |
+| جستجوی زنده | جستجو در نام سایت، کاربر، دسته یا URL |
+| تشخیص رمز تکراری | هشدار وقتی رمز قبلاً استفاده شده |
 | تولیدکننده رمز عبور | طول قابل تنظیم، تصادفی رمزنگاری‌شده |
 | نشانگر امتیاز امنیت | نمودار دایره‌ای که قدرت کلی گاوصندوق را نشان می‌دهد |
-| دسته‌بندی و یادداشت | رمزهایت را به روش خودت سازمان‌دهی کن |
+| دسته‌بندی و یادداشت | رمزها را به روش خودت سازمان‌دهی کن |
 | کپی نام کاربری / رمز عبور | دکمه‌های جداگانه یک‌کلیکی |
 | سطل زباله با بازیابی | حذف نرم — هر رمز حذف‌شده را بازیابی کن |
 | علاقه‌مندی‌ها | رمزهای مهم را ستاره‌دار کن، با یک کلیک فیلترشان کن |
-| مرتب‌سازی و فیلتر | مرتب‌سازی بر اساس نام، تاریخ یا قدرت |
+| مرتب‌سازی و فیلتر | بر اساس نام، تاریخ، آخرین تغییر یا قدرت |
 | تشخیص خودکار آیکون | آیکون‌های SVG خودکار بر اساس سایت |
 | نشانگر قدرت رمز | نوار رنگی و برچسب زیر هر کارت |
+| آخرین تغییر | زمان آخرین تغییر هر رمز |
 | انیمیشن نمایش رمز | نمایش سینمایی با افکت تایپ‌رایتر و شمارش معکوس ۵ ثانیه |
 | پشتیبان‌گیری رمزنگاری‌شده | خروجی و ورودی فایل‌های گاوصندوق |
 | تغییر رمز عبور اصلی | هر زمان که بخواهی |
+| به‌روزرسانی خودکار | دانلود و نصب نسخه جدید از داخل برنامه |
 | بررسی به‌روزرسانی | خواندن `version.json` برای نسخه‌های جدید |
 | دو زبانه | انگلیسی و فارسی با پشتیبانی راست‌به‌چپ |
 | بدون ایموجی | آیکون‌های SVG تمیز در همه‌جا |
@@ -237,7 +272,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | فایل | توضیح |
 |---|---|
 | **`MasterPassword-Setup.exe`** | نصب‌کننده ویندوز (توصیه‌شده) |
-| `MasterPassword.exe` | نسخه پرتابل تک‌فایل |
+| `MasterPassword.zip` | نسخه پرتابل با `_internal` |
 
 **پیش‌نیاز:** ویندوز ۱۰ یا ۱۱ · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
@@ -250,10 +285,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 1. نصب‌کننده را اجرا کن
 2. برنامه **Master Password** را باز کن
 3. رمز عبور اصلی خود را بساز (حداقل ۶ کاراکتر)
-4. شروع به ذخیره کردن رمزها کن
+4. **کد بازیابی** را ذخیره کن — تنها راه بازیابی
+5. شروع به ذخیره کردن رمزها کن
 
-> **بازیابی رمز عبور وجود ندارد.**
-> اگر رمز عبور اصلی را فراموش کنی، داده‌هایت برای همیشه غیرقابل بازیابی هستند. این یک باگ نیست — این خود هدف است.
+> **بازیابی بدون کد وجود ندارد.**
+> اگر رمز اصلی و کد بازیابی را گم کنی، داده‌ها برای همیشه غیرقابل بازیابی هستند. این یک باگ نیست — این خود هدف است.
+
+---
+
+## بازیابی
+
+کد ۲۴ کاراکتری موقع راه‌اندازی ساخته و در فایل جداگانه `%USERPROFILE%\.master_password\recovery.json` ذخیره می‌شود.
+
+اگر رمز اصلی را فراموش کردی:
+
+1. روی **رمز عبور را فراموش کردید؟** کلیک کن
+2. کد بازیابی را وارد کن
+3. رمز عبور اصلی جدید بساز
+4. کد بازیابی جدید را ذخیره کن
+
+---
+
+## به‌روزرسانی خودکار
+
+**تنظیمات → بررسی به‌روزرسانی → بررسی به‌روزرسانی** را باز کن. اگر نسخه جدید موجود بود، روی **دانلود و نصب به‌روزرسانی** کلیک کن. برنامه installer را دانلود می‌کند، بی‌صدا اجرا می‌کند و بسته می‌شود.
 
 ---
 
@@ -267,7 +322,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | **نمک** | ۱۶ بایت، تصادفی برای هر گاوصندوق |
 | **نانس** | ۱۲ بایت، تصادفی برای هر رمزنگاری |
 | **فایل گاوصندوق** | `%USERPROFILE%\.master_password\vault.json` |
-| **شبکه** | صفر. همه‌چیز روی دستگاه خودت می‌ماند. |
+| **فایل بازیابی** | `%USERPROFILE%\.master_password\recovery.json` |
+| **شبکه** | صفر (به‌جز بررسی اختیاری به‌روزرسانی) |
 
 هر رمز قبل از رسیدن به دیسک رمزنگاری می‌شود. کلید رمزگشایی فقط در حافظه موقت (RAM) هنگام باز بودن گاوصندوق وجود دارد. وقتی برنامه را قفل کنی، کلید پاک می‌شود.
 
@@ -282,18 +338,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-## بررسی به‌روزرسانی
-
-**تنظیمات → بررسی به‌روزرسانی** را باز کن و روی **بررسی به‌روزرسانی** کلیک کن. برنامه فایل `version.json` را از این مخزن می‌خواند و به تو می‌گوید نسخه جدیدتر موجود است یا نه.
-
----
-
 ## تاریخچه تغییرات
+
+### نسخه ۱.۱.۱
+- فیلد URL + دکمه باز کردن سایت
+- تشخیص رمز تکراری با گزینه «با این حال ذخیره کن»
+- نمایش آخرین تغییر + گزینه مرتب‌سازی
+- نوار جستجوی بهتر با دکمه پاک کردن و جستجو در URL
+- کد بازیابی در فایل جداگانه `recovery.json`
+- به‌روزرسانی خودکار: دانلود و نصب از داخل برنامه
+- بسته‌بندی `_internal` برای اجرای سریع‌تر و هشدار کمتر آنتی‌ویروس
+- رفع برچسب دکمه‌های Show/Edit
 
 ### نسخه ۱.۱.۰
 - کپی نام کاربری و رمز عبور به‌صورت جداگانه
 - سطل زباله با بازیابی (حذف نرم)
-- علاقه‌مندی‌ها — ستاره‌دار کردن و فیلتر کردن رمزهای مهم
+- علاقه‌مندی‌ها — ستاره‌دار کردن و فیلتر کردن
 - کنترل‌های مرتب‌سازی و فیلتر
 - تشخیص خودکار آیکون با SVG داخلی
 - نشانگر قدرت رمز زیر هر کارت
