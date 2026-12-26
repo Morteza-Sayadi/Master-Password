@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master Password — Local Encrypted Vault</title>
 <meta name="description" content="A local, encrypted, offline password manager. AES-256-GCM. Zero cloud. Zero tracking. By Morteza Sayadi.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232de2a6' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body {
     font-family:'Segoe UI', Inter, Tahoma, -apple-system, sans-serif;
-    background:#06060a; color:#e6e9f0; overflow-x:hidden; min-height:100vh;
+    background:#050a14; color:#e6eef5; overflow-x:hidden; min-height:100vh;
   }
   body::before {
     content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(circle at 20% 20%, rgba(139,92,246,.2), transparent 45%),
-      radial-gradient(circle at 80% 80%, rgba(45,226,166,.18), transparent 50%);
+      radial-gradient(circle at 20% 20%, rgba(6,182,212,.18), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(59,130,246,.15), transparent 50%);
     animation:bgShift 15s ease-in-out infinite;
   }
   body::after {
     content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
     background-image:
-      linear-gradient(rgba(139,92,246,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139,92,246,.05) 1px, transparent 1px);
+      linear-gradient(rgba(6,182,212,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6,182,212,.05) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
   }
@@ -40,47 +40,47 @@
   html[dir="rtl"] .nav-brand { letter-spacing:0; }
   .nav-brand .mark {
     width:36px; height:36px; border-radius:10px;
-    background:linear-gradient(135deg,#8b5cf6,#2de2a6);
+    background:linear-gradient(135deg,#06b6d4,#3b82f6);
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 0 20px rgba(139,92,246,.6);
-    color:#06060a;
+    box-shadow:0 0 20px rgba(6,182,212,.6);
+    color:#050a14;
   }
   .nav-brand .mark svg { width:18px; height:18px; }
-  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links { display:flex; gap:20px; align-items:center; }
   .nav-links a {
-    color:#8b92a5; text-decoration:none; font-size:12px; letter-spacing:1px;
+    color:#7a8fa5; text-decoration:none; font-size:11px; letter-spacing:1px;
     text-transform:uppercase; font-weight:600; transition:.2s;
   }
   html[dir="rtl"] .nav-links a { letter-spacing:0; }
-  .nav-links a:hover { color:#a78bfa; }
+  .nav-links a:hover { color:#22d3ee; }
   .lang-switch {
-    display:flex; gap:4px; background:rgba(14,15,22,.85);
+    display:flex; gap:4px; background:rgba(10,18,30,.85);
     border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:4px;
   }
   .lang-btn {
-    background:transparent; border:none; color:#8b92a5; cursor:pointer;
+    background:transparent; border:none; color:#7a8fa5; cursor:pointer;
     padding:6px 12px; border-radius:7px; font-size:11px; font-weight:700;
     letter-spacing:1px; text-transform:uppercase; transition:.2s;
   }
-  .lang-btn:hover { color:#e6e9f0; }
-  .lang-btn.active { background:rgba(139,92,246,.2); color:#a78bfa; }
+  .lang-btn:hover { color:#e6eef5; }
+  .lang-btn.active { background:rgba(6,182,212,.2); color:#22d3ee; }
 
   .hero { text-align:center; padding:80px 0 60px; position:relative; }
   .hero-badge {
     display:inline-flex; align-items:center; gap:8px;
-    background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.3);
+    background:rgba(6,182,212,.1); border:1px solid rgba(6,182,212,.3);
     padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700;
-    letter-spacing:1.5px; text-transform:uppercase; color:#a78bfa; margin-bottom:24px;
+    letter-spacing:1.5px; text-transform:uppercase; color:#22d3ee; margin-bottom:24px;
   }
   html[dir="rtl"] .hero-badge { letter-spacing:0; }
   .hero-badge::before {
-    content:''; width:6px; height:6px; border-radius:50%; background:#2de2a6;
+    content:''; width:6px; height:6px; border-radius:50%; background:#3b82f6;
     animation:pulse 2s infinite;
   }
   @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
   .hero h1 {
     font-size:clamp(38px, 6vw, 72px); font-weight:900; letter-spacing:-1px; line-height:1.1;
-    background:linear-gradient(120deg,#fff 20%,#a78bfa 50%,#2de2a6 80%);
+    background:linear-gradient(120deg,#fff 20%,#22d3ee 50%,#3b82f6 80%);
     background-size:200% auto;
     -webkit-background-clip:text; background-clip:text; color:transparent;
     margin-bottom:20px;
@@ -88,16 +88,16 @@
   }
   @keyframes gradientMove { 0%,100% { background-position:0% center; } 50% { background-position:100% center; } }
   .hero p {
-    font-size:clamp(15px, 1.8vw, 19px); color:#8b92a5;
+    font-size:clamp(15px, 1.8vw, 19px); color:#7a8fa5;
     max-width:640px; margin:0 auto 36px; line-height:1.6;
   }
   .hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
   .btn-hero {
     display:inline-flex; align-items:center; gap:10px;
-    background:linear-gradient(135deg,#8b5cf6,#6366f1); color:#fff;
+    background:linear-gradient(135deg,#06b6d4,#3b82f6); color:#fff;
     padding:14px 28px; border-radius:12px; font-size:13px; font-weight:800;
     letter-spacing:1.5px; text-transform:uppercase; text-decoration:none;
-    box-shadow:0 10px 30px rgba(139,92,246,.4); transition:.25s;
+    box-shadow:0 10px 30px rgba(6,182,212,.4); transition:.25s;
     position:relative; overflow:hidden;
   }
   html[dir="rtl"] .btn-hero { letter-spacing:0; }
@@ -107,19 +107,28 @@
     transform:translateX(-100%); transition:.5s;
   }
   .btn-hero:hover::before { transform:translateX(100%); }
-  .btn-hero:hover { transform:translateY(-3px); box-shadow:0 16px 45px rgba(139,92,246,.6); }
+  .btn-hero:hover { transform:translateY(-3px); box-shadow:0 16px 45px rgba(6,182,212,.6); }
   .btn-hero.secondary {
-    background:rgba(20,22,32,.9); border:1px solid rgba(255,255,255,.1); color:#e6e9f0;
+    background:rgba(15,25,40,.9); border:1px solid rgba(255,255,255,.1); color:#e6eef5;
     box-shadow:none;
   }
-  .btn-hero.secondary:hover { border-color:rgba(45,226,166,.4); box-shadow:0 0 20px rgba(45,226,166,.2); }
+  .btn-hero.secondary:hover { border-color:rgba(59,130,246,.5); box-shadow:0 0 20px rgba(59,130,246,.2); }
+
+  .section-title { text-align:center; padding:60px 0 30px; }
+  .section-title h2 {
+    font-size:clamp(28px, 4vw, 42px); font-weight:900;
+    background:linear-gradient(120deg,#fff,#22d3ee);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:12px;
+  }
+  .section-title p { color:#7a8fa5; font-size:15px; }
 
   .features {
     display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-    gap:20px; padding:60px 0;
+    gap:20px; padding:20px 0 60px;
   }
   .feature {
-    background:rgba(14,15,22,.85); backdrop-filter: blur(20px);
+    background:rgba(10,18,30,.85); backdrop-filter: blur(20px);
     border:1px solid rgba(255,255,255,.06); border-radius:20px; padding:28px;
     transition:.3s; position:relative; overflow:hidden;
     opacity:0; transform:translateY(20px);
@@ -131,81 +140,149 @@
   }
   .feature::before {
     content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background:linear-gradient(90deg, transparent, #8b5cf6, transparent);
+    background:linear-gradient(90deg, transparent, #22d3ee, transparent);
     opacity:0; transition:.3s;
   }
-  .feature:hover { transform:translateY(-5px); border-color:rgba(139,92,246,.35); }
+  .feature:hover { transform:translateY(-5px); border-color:rgba(6,182,212,.35); }
   .feature:hover::before { opacity:1; }
   .feature-icon {
     width:52px; height:52px; border-radius:14px;
-    background:linear-gradient(135deg, rgba(139,92,246,.2), rgba(45,226,166,.15));
-    border:1px solid rgba(139,92,246,.35);
+    background:linear-gradient(135deg, rgba(6,182,212,.2), rgba(59,130,246,.15));
+    border:1px solid rgba(6,182,212,.35);
     display:flex; align-items:center; justify-content:center;
-    margin-bottom:18px; box-shadow:0 0 24px rgba(139,92,246,.25);
-    transition:.3s; color:#a78bfa;
+    margin-bottom:18px; box-shadow:0 0 24px rgba(6,182,212,.25);
+    transition:.3s; color:#22d3ee;
   }
   .feature-icon svg { width:24px; height:24px; }
   .feature:hover .feature-icon { transform:scale(1.1); }
   .feature h3 { font-size:15px; font-weight:800; letter-spacing:.5px; margin-bottom:10px; }
   html[dir="rtl"] .feature h3 { letter-spacing:0; }
-  .feature p { font-size:13px; color:#8b92a5; line-height:1.6; }
-
-  .section-title { text-align:center; padding:40px 0 20px; }
-  .section-title h2 {
-    font-size:clamp(28px, 4vw, 42px); font-weight:900;
-    background:linear-gradient(120deg,#fff,#a78bfa);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    margin-bottom:12px;
-  }
-  .section-title p { color:#8b92a5; font-size:15px; }
+  .feature p { font-size:13px; color:#7a8fa5; line-height:1.6; }
 
   .tech-grid {
     display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
-    gap:16px; padding:30px 0 60px;
+    gap:16px; padding:20px 0 60px;
   }
   .tech-item {
-    background:rgba(14,15,22,.85); border:1px solid rgba(255,255,255,.06);
+    background:rgba(10,18,30,.85); border:1px solid rgba(255,255,255,.06);
     border-radius:14px; padding:20px; text-align:center; transition:.25s;
     opacity:0; transform:translateY(20px);
   }
   .tech-item.visible { animation:fadeInUp .6s ease both; }
-  .tech-item:hover { border-color:rgba(45,226,166,.3); transform:translateY(-3px); }
-  .tech-item .v { font-size:20px; font-weight:900; color:#2de2a6; margin-bottom:6px; }
+  .tech-item:hover { border-color:rgba(59,130,246,.4); transform:translateY(-3px); }
+  .tech-item .v { font-size:20px; font-weight:900; color:#22d3ee; margin-bottom:6px; }
   .tech-item .l {
     font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
-    color:#6b7280; font-weight:600;
+    color:#5a6d82; font-weight:600;
   }
   html[dir="rtl"] .tech-item .l { letter-spacing:0; }
 
+  .changelog {
+    max-width:800px; margin:0 auto; padding:20px 0 60px;
+    display:flex; flex-direction:column; gap:20px;
+  }
+  .changelog-entry {
+    background:rgba(10,18,30,.85); border:1px solid rgba(255,255,255,.06);
+    border-radius:16px; padding:24px;
+    opacity:0; transform:translateY(20px);
+  }
+  .changelog-entry.visible { animation:fadeInUp .6s ease both; }
+  .changelog-header {
+    display:flex; align-items:center; gap:12px; margin-bottom:14px;
+  }
+  .changelog-version {
+    background:rgba(6,182,212,.15); color:#22d3ee; padding:4px 12px;
+    border-radius:20px; font-size:12px; font-weight:700; font-family:monospace;
+  }
+  .changelog-date { color:#5a6d82; font-size:11px; }
+  .changelog-list { list-style:none; padding:0; }
+  .changelog-list li {
+    color:#c5d3de; font-size:13px; padding:6px 0;
+    display:flex; align-items:flex-start; gap:8px;
+  }
+  html[dir="rtl"] .changelog-list li { direction:rtl; }
+  .changelog-list li::before {
+    content:'→'; color:#22d3ee; font-weight:700; flex-shrink:0;
+  }
+
+  .faq {
+    max-width:800px; margin:0 auto; padding:20px 0 60px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .faq-item {
+    background:rgba(10,18,30,.85); border:1px solid rgba(255,255,255,.06);
+    border-radius:14px; overflow:hidden;
+    opacity:0; transform:translateY(20px);
+  }
+  .faq-item.visible { animation:fadeInUp .6s ease both; }
+  .faq-question {
+    padding:18px 20px; cursor:pointer; display:flex;
+    justify-content:space-between; align-items:center; gap:12px;
+    font-size:14px; font-weight:700; color:#e6eef5; transition:.2s;
+  }
+  .faq-question:hover { color:#22d3ee; }
+  .faq-question .chevron { color:#5a6d82; transition:.3s; flex-shrink:0; }
+  .faq-item.open .faq-question .chevron { transform:rotate(180deg); color:#22d3ee; }
+  .faq-question .chevron svg { width:16px; height:16px; }
+  .faq-answer {
+    padding:0 20px; max-height:0; overflow:hidden;
+    transition:max-height .3s ease, padding .3s ease;
+    color:#7a8fa5; font-size:13px; line-height:1.6;
+  }
+  .faq-item.open .faq-answer { max-height:400px; padding:0 20px 18px; }
+
+  .requirements {
+    max-width:800px; margin:0 auto; padding:20px 0 60px;
+    display:grid; grid-template-columns:1fr 1fr; gap:16px;
+  }
+  .req-card {
+    background:rgba(10,18,30,.85); border:1px solid rgba(255,255,255,.06);
+    border-radius:14px; padding:20px;
+  }
+  .req-card h4 {
+    font-size:11px; color:#22d3ee; letter-spacing:1.5px; text-transform:uppercase;
+    font-weight:700; margin-bottom:12px;
+  }
+  html[dir="rtl"] .req-card h4 { letter-spacing:0; }
+  .req-card ul { list-style:none; padding:0; }
+  .req-card li {
+    color:#c5d3de; font-size:13px; padding:5px 0;
+    display:flex; align-items:center; gap:8px;
+  }
+  .req-card li::before {
+    content:''; width:6px; height:6px; border-radius:50%;
+    background:#3b82f6; flex-shrink:0;
+  }
+
   .cta-section {
-    background:rgba(14,15,22,.85); backdrop-filter: blur(20px);
-    border:1px solid rgba(139,92,246,.25); border-radius:24px;
+    background:rgba(10,18,30,.85); backdrop-filter: blur(20px);
+    border:1px solid rgba(6,182,212,.25); border-radius:24px;
     padding:60px 40px; text-align:center; margin:60px 0;
-    box-shadow:0 30px 80px -30px rgba(0,0,0,.9), 0 0 80px rgba(139,92,246,.15);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9), 0 0 80px rgba(6,182,212,.15);
     position:relative; overflow:hidden;
   }
   .cta-section::before {
     content:''; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(135deg, transparent 40%, rgba(45,226,166,.08) 100%);
+    background:linear-gradient(135deg, transparent 40%, rgba(59,130,246,.08) 100%);
   }
   .cta-section h2 {
     font-size:clamp(24px, 3vw, 34px); font-weight:900; margin-bottom:14px;
     position:relative;
   }
-  .cta-section p { color:#8b92a5; margin-bottom:28px; font-size:15px; position:relative; }
+  .cta-section p { color:#7a8fa5; margin-bottom:28px; font-size:15px; position:relative; }
 
   footer {
-    text-align:center; padding:60px 0 40px; color:#4b5563;
+    text-align:center; padding:60px 0 40px; color:#4a5a6e;
     font-size:12px; border-top:1px solid rgba(255,255,255,.05);
     margin-top:40px;
   }
-  footer a { color:#a78bfa; text-decoration:none; transition:.2s; }
-  footer a:hover { color:#2de2a6; }
+  footer a { color:#22d3ee; text-decoration:none; transition:.2s; }
+  footer a:hover { color:#3b82f6; }
   footer .author {
-    font-size:14px; color:#8b92a5; margin-bottom:8px;
+    font-size:14px; color:#7a8fa5; margin-bottom:8px;
     display:flex; align-items:center; justify-content:center; gap:8px;
   }
-  footer .author b { color:#a78bfa; }
+  footer .author b { color:#22d3ee; }
 
   .fade-in { opacity:0; transform:translateY(30px); transition:.8s cubic-bezier(.4,0,.2,1); }
   .fade-in.visible { opacity:1; transform:translateY(0); }
@@ -214,6 +291,7 @@
     .nav-links a:not(.lang-btn) { display:none; }
     .hero { padding:50px 0 40px; }
     .cta-section { padding:40px 20px; }
+    .requirements { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -228,6 +306,7 @@
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#security" data-i18n="nav_security">Security</a>
       <a href="#download" data-i18n="nav_download">Download</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="nav_github">GitHub</a>
       <div class="lang-switch">
         <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
@@ -237,30 +316,35 @@
   </nav>
 
   <section class="hero">
-    <div class="hero-badge" data-i18n="hero_badge">v1.1.0 - Now Available</div>
+    <div class="hero-badge" data-i18n="hero_badge">v1.1.1 - Now Available</div>
     <h1 data-i18n="hero_title">Your passwords.<br>Your computer.<br>Your rules.</h1>
     <p data-i18n="hero_sub">A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.</p>
     <div class="hero-cta">
-      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.0/MasterPassword-Setup.exe" target="_blank" data-i18n="hero_download">Download for Windows</a>
+      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.1/MasterPassword-Setup.exe" data-i18n="hero_download">Download for Windows</a>
       <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="hero_github">View on GitHub</a>
     </div>
   </section>
 
-  <section class="features" id="features">
+  <div class="section-title" id="features">
+    <h2 data-i18n="features_title">Features</h2>
+    <p data-i18n="features_sub">Everything you need. Nothing you don't.</p>
+  </div>
+
+  <section class="features">
     <div class="feature fade-in">
       <div class="feature-icon" data-icon="lock"></div>
       <h3 data-i18n="feat1_title">Military-Grade Encryption</h3>
       <p data-i18n="feat1_desc">AES-256-GCM authenticated encryption with PBKDF2-SHA256 key derivation (390,000 iterations). Your passwords are unreadable — even if someone steals the file.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon" data-icon="palette"></div>
-      <h3 data-i18n="feat2_title">Modern Cyber UI</h3>
-      <p data-i18n="feat2_desc">A dark cyber-themed interface with smooth animations, a live security gauge, and a clean card-based layout. No emoji — pure SVG icons.</p>
+      <div class="feature-icon" data-icon="key"></div>
+      <h3 data-i18n="feat2_title">Recovery Code</h3>
+      <p data-i18n="feat2_desc">A 24-character recovery code lets you regain access if you forget your master password. Stored in a separate encrypted file.</p>
     </div>
     <div class="feature fade-in">
       <div class="feature-icon" data-icon="chart"></div>
       <h3 data-i18n="feat3_title">Smart Security Score</h3>
-      <p data-i18n="feat3_desc">Instantly see which passwords are strong, medium, or weak. Fix them with the built-in generator or update them on the spot.</p>
+      <p data-i18n="feat3_desc">Instantly see which passwords are strong, medium, or weak. Duplicate detection warns you when a password is reused.</p>
     </div>
     <div class="feature fade-in">
       <div class="feature-icon" data-icon="bolt"></div>
@@ -268,14 +352,14 @@
       <p data-i18n="feat4_desc">Generate cryptographically random passwords up to 64 characters. No external tools. No sketchy websites.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon" data-icon="save"></div>
-      <h3 data-i18n="feat5_title">Trash and Favorites</h3>
-      <p data-i18n="feat5_desc">Soft delete with restore. Star your most important credentials. Sort by name, date, or strength. Filter favorites instantly.</p>
+      <div class="feature-icon" data-icon="globe"></div>
+      <h3 data-i18n="feat5_title">URL + Open Site</h3>
+      <p data-i18n="feat5_desc">Store a URL for each credential and open it in one click. Search by URL, site, user, or category.</p>
     </div>
     <div class="feature fade-in">
-      <div class="feature-icon" data-icon="globe"></div>
-      <h3 data-i18n="feat6_title">Two Languages</h3>
-      <p data-i18n="feat6_desc">Full English and Persian support with RTL layout. Switch anytime — your choice is remembered.</p>
+      <div class="feature-icon" data-icon="refresh"></div>
+      <h3 data-i18n="feat6_title">Auto Update</h3>
+      <p data-i18n="feat6_desc">Built-in update checker with one-click download and install. Stay up to date without leaving the app.</p>
     </div>
   </section>
 
@@ -289,14 +373,139 @@
     <div class="tech-item fade-in"><div class="v">390,000</div><div class="l" data-i18n="tech_iter">KDF Iterations</div></div>
     <div class="tech-item fade-in"><div class="v">100%</div><div class="l" data-i18n="tech_offline">Offline</div></div>
     <div class="tech-item fade-in"><div class="v">0</div><div class="l" data-i18n="tech_cloud">Cloud Calls</div></div>
-    <div class="tech-item fade-in"><div class="v">1 File</div><div class="l" data-i18n="tech_vault">Local Vault</div></div>
+    <div class="tech-item fade-in"><div class="v">2 Files</div><div class="l" data-i18n="tech_vault">Vault + Recovery</div></div>
+  </div>
+
+  <div class="section-title">
+    <h2 data-i18n="changelog_title">Changelog</h2>
+    <p data-i18n="changelog_sub">What's new in each version</p>
+  </div>
+  <div class="changelog">
+    <div class="changelog-entry fade-in">
+      <div class="changelog-header">
+        <span class="changelog-version">v1.1.1</span>
+        <span class="changelog-date">2025</span>
+      </div>
+      <ul class="changelog-list">
+        <li data-i18n="chg1">URL field + Open Site button</li>
+        <li data-i18n="chg2">Duplicate password detection with Save Anyway</li>
+        <li data-i18n="chg3">Last modified timestamp and sort option</li>
+        <li data-i18n="chg4">Better search bar with clear button and URL search</li>
+        <li data-i18n="chg5">Recovery code in separate recovery.json file</li>
+        <li data-i18n="chg6">Auto update: download and install from inside the app</li>
+        <li data-i18n="chg7">_internal packaging for faster startup</li>
+      </ul>
+    </div>
+    <div class="changelog-entry fade-in">
+      <div class="changelog-header">
+        <span class="changelog-version">v1.1.0</span>
+        <span class="changelog-date">2025</span>
+      </div>
+      <ul class="changelog-list">
+        <li data-i18n="chg8">Copy username and password separately</li>
+        <li data-i18n="chg9">Trash with restore (soft delete)</li>
+        <li data-i18n="chg10">Favorites — star and filter</li>
+        <li data-i18n="chg11">Auto-icon detection (SVG)</li>
+        <li data-i18n="chg12">Password strength meter</li>
+        <li data-i18n="chg13">Reveal animation with countdown</li>
+        <li data-i18n="chg14">About section with MIT License</li>
+      </ul>
+    </div>
+    <div class="changelog-entry fade-in">
+      <div class="changelog-header">
+        <span class="changelog-version">v1.0.0</span>
+        <span class="changelog-date">2025</span>
+      </div>
+      <ul class="changelog-list">
+        <li data-i18n="chg15">Initial release</li>
+        <li data-i18n="chg16">AES-256-GCM + PBKDF2-SHA256</li>
+        <li data-i18n="chg17">English and Persian support</li>
+        <li data-i18n="chg18">Local encrypted vault</li>
+        <li data-i18n="chg19">Password generator</li>
+        <li data-i18n="chg20">Update checker via version.json</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2 data-i18n="req_title">System Requirements</h2>
+    <p data-i18n="req_sub">What you need to run Master Password</p>
+  </div>
+  <div class="requirements">
+    <div class="req-card fade-in">
+      <h4 data-i18n="req_min">Minimum</h4>
+      <ul>
+        <li data-i18n="req_os">Windows 10 (64-bit)</li>
+        <li data-i18n="req_ram">4 GB RAM</li>
+        <li data-i18n="req_disk">100 MB free space</li>
+        <li data-i18n="req_webview">WebView2 Runtime</li>
+      </ul>
+    </div>
+    <div class="req-card fade-in">
+      <h4 data-i18n="req_rec">Recommended</h4>
+      <ul>
+        <li data-i18n="req_os2">Windows 11 (64-bit)</li>
+        <li data-i18n="req_ram2">8 GB RAM</li>
+        <li data-i18n="req_disk2">200 MB free space</li>
+        <li data-i18n="req_webview2">WebView2 (pre-installed)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" id="faq">
+    <h2 data-i18n="faq_title">FAQ</h2>
+    <p data-i18n="faq_sub">Frequently asked questions</p>
+  </div>
+  <div class="faq">
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq1_q">Is my data really safe?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq1_a">Yes. Everything is encrypted with AES-256-GCM using a key derived from your master password via PBKDF2 with 390,000 iterations. The key never leaves your computer.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq2_q">What if I forget my master password?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq2_a">Use your Recovery Code. It's a 24-character code generated on setup and stored in a separate recovery.json file. If you lose both, your data is unrecoverable.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq3_q">Does it work offline?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq3_a">Yes. Master Password works 100% offline. The only network call is the optional update checker. No data is ever sent anywhere.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq4_q">Where is my data stored?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq4_a">In two files: %USERPROFILE%\.master_password\vault.json (encrypted vault) and recovery.json (encrypted recovery). Back them up anywhere.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq5_q">Is it free?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq5_a">Yes. Master Password is MIT licensed and completely free. No subscriptions, no premium tiers, no ads.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span data-i18n="faq6_q">How does auto update work?</span>
+        <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer" data-i18n="faq6_a">Open Settings → Update Checker, click Check for Updates. If a new version is available, click Download & Install Update. The app downloads the installer, launches it silently, and closes.</div>
+    </div>
   </div>
 
   <div class="cta-section fade-in" id="download">
     <h2 data-i18n="cta_title">Ready to take back your passwords?</h2>
-    <p data-i18n="cta_sub">Download Master Password v1.1.0 for Windows and start using a password manager that respects your privacy.</p>
+    <p data-i18n="cta_sub">Download Master Password v1.1.1 for Windows and start using a password manager that respects your privacy.</p>
     <div class="hero-cta">
-      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/latest" target="_blank" data-i18n="cta_download">Download Setup.exe</a>
+      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.1/MasterPassword-Setup.exe" data-i18n="cta_download">Download Setup.exe</a>
       <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/Master-Password" target="_blank" data-i18n="cta_docs">Documentation</a>
     </div>
   </div>
@@ -309,18 +518,18 @@
       <span>|</span>
       <span>MIT License</span>
     </p>
-    <p data-i18n="footer_sub">v1.1.0 - No cloud, no tracking, no nonsense.</p>
+    <p data-i18n="footer_sub">v1.1.1 - No cloud, no tracking, no nonsense.</p>
   </footer>
 </div>
 
 <script>
 const SVG_ICONS = {
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-  palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 22a5 5 0 0 1 0-10"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>'
 };
 
 const I18N = {
@@ -329,24 +538,27 @@ const I18N = {
     nav_features: "Features",
     nav_security: "Security",
     nav_download: "Download",
+    nav_faq: "FAQ",
     nav_github: "GitHub",
-    hero_badge: "v1.1.0 - Now Available",
+    hero_badge: "v1.1.1 - Now Available",
     hero_title: "Your passwords.<br>Your computer.<br>Your rules.",
     hero_sub: "A local, encrypted, offline password manager built for people who actually care about their digital lives. No cloud. No tracking. No compromises.",
     hero_download: "Download for Windows",
     hero_github: "View on GitHub",
+    features_title: "Features",
+    features_sub: "Everything you need. Nothing you don't.",
     feat1_title: "Military-Grade Encryption",
     feat1_desc: "AES-256-GCM authenticated encryption with PBKDF2-SHA256 key derivation (390,000 iterations). Your passwords are unreadable — even if someone steals the file.",
-    feat2_title: "Modern Cyber UI",
-    feat2_desc: "A dark cyber-themed interface with smooth animations, a live security gauge, and a clean card-based layout. No emoji — pure SVG icons.",
+    feat2_title: "Recovery Code",
+    feat2_desc: "A 24-character recovery code lets you regain access if you forget your master password. Stored in a separate encrypted file.",
     feat3_title: "Smart Security Score",
-    feat3_desc: "Instantly see which passwords are strong, medium, or weak. Fix them with the built-in generator or update them on the spot.",
+    feat3_desc: "Instantly see which passwords are strong, medium, or weak. Duplicate detection warns you when a password is reused.",
     feat4_title: "Built-in Generator",
     feat4_desc: "Generate cryptographically random passwords up to 64 characters. No external tools. No sketchy websites.",
-    feat5_title: "Trash and Favorites",
-    feat5_desc: "Soft delete with restore. Star your most important credentials. Sort by name, date, or strength. Filter favorites instantly.",
-    feat6_title: "Two Languages",
-    feat6_desc: "Full English and Persian support with RTL layout. Switch anytime — your choice is remembered.",
+    feat5_title: "URL + Open Site",
+    feat5_desc: "Store a URL for each credential and open it in one click. Search by URL, site, user, or category.",
+    feat6_title: "Auto Update",
+    feat6_desc: "Built-in update checker with one-click download and install. Stay up to date without leaving the app.",
     sec_title: "Under the Hood",
     sec_sub: "Real cryptography, not marketing buzzwords",
     tech_cipher: "Cipher",
@@ -354,38 +566,89 @@ const I18N = {
     tech_iter: "KDF Iterations",
     tech_offline: "Offline",
     tech_cloud: "Cloud Calls",
-    tech_vault: "Local Vault",
+    tech_vault: "Vault + Recovery",
+    changelog_title: "Changelog",
+    changelog_sub: "What's new in each version",
+    chg1: "URL field + Open Site button",
+    chg2: "Duplicate password detection with Save Anyway",
+    chg3: "Last modified timestamp and sort option",
+    chg4: "Better search bar with clear button and URL search",
+    chg5: "Recovery code in separate recovery.json file",
+    chg6: "Auto update: download and install from inside the app",
+    chg7: "_internal packaging for faster startup",
+    chg8: "Copy username and password separately",
+    chg9: "Trash with restore (soft delete)",
+    chg10: "Favorites — star and filter",
+    chg11: "Auto-icon detection (SVG)",
+    chg12: "Password strength meter",
+    chg13: "Reveal animation with countdown",
+    chg14: "About section with MIT License",
+    chg15: "Initial release",
+    chg16: "AES-256-GCM + PBKDF2-SHA256",
+    chg17: "English and Persian support",
+    chg18: "Local encrypted vault",
+    chg19: "Password generator",
+    chg20: "Update checker via version.json",
+    req_title: "System Requirements",
+    req_sub: "What you need to run Master Password",
+    req_min: "Minimum",
+    req_os: "Windows 10 (64-bit)",
+    req_ram: "4 GB RAM",
+    req_disk: "100 MB free space",
+    req_webview: "WebView2 Runtime",
+    req_rec: "Recommended",
+    req_os2: "Windows 11 (64-bit)",
+    req_ram2: "8 GB RAM",
+    req_disk2: "200 MB free space",
+    req_webview2: "WebView2 (pre-installed)",
+    faq_title: "FAQ",
+    faq_sub: "Frequently asked questions",
+    faq1_q: "Is my data really safe?",
+    faq1_a: "Yes. Everything is encrypted with AES-256-GCM using a key derived from your master password via PBKDF2 with 390,000 iterations. The key never leaves your computer.",
+    faq2_q: "What if I forget my master password?",
+    faq2_a: "Use your Recovery Code. It's a 24-character code generated on setup and stored in a separate recovery.json file. If you lose both, your data is unrecoverable.",
+    faq3_q: "Does it work offline?",
+    faq3_a: "Yes. Master Password works 100% offline. The only network call is the optional update checker. No data is ever sent anywhere.",
+    faq4_q: "Where is my data stored?",
+    faq4_a: "In two files: %USERPROFILE%\\.master_password\\vault.json (encrypted vault) and recovery.json (encrypted recovery). Back them up anywhere.",
+    faq5_q: "Is it free?",
+    faq5_a: "Yes. Master Password is MIT licensed and completely free. No subscriptions, no premium tiers, no ads.",
+    faq6_q: "How does auto update work?",
+    faq6_a: "Open Settings → Update Checker, click Check for Updates. If a new version is available, click Download & Install Update. The app downloads the installer, launches it silently, and closes.",
     cta_title: "Ready to take back your passwords?",
-    cta_sub: "Download Master Password v1.1.0 for Windows and start using a password manager that respects your privacy.",
+    cta_sub: "Download Master Password v1.1.1 for Windows and start using a password manager that respects your privacy.",
     cta_download: "Download Setup.exe",
     cta_docs: "Documentation",
     footer_app: "Master Password App",
     footer_by: "by",
-    footer_sub: "v1.1.0 - No cloud, no tracking, no nonsense."
+    footer_sub: "v1.1.1 - No cloud, no tracking, no nonsense."
   },
   fa: {
     brand: "Master Password",
     nav_features: "ویژگی‌ها",
     nav_security: "امنیت",
     nav_download: "دانلود",
+    nav_faq: "سوالات",
     nav_github: "گیت‌هاب",
-    hero_badge: "نسخه ۱.۱.۰ - اکنون موجود است",
+    hero_badge: "نسخه ۱.۱.۱ - اکنون موجود است",
     hero_title: "رمزهای عبورت.<br>کامپیوتر خودت.<br>قوانین خودت.",
     hero_sub: "یک مدیر رمز عبور محلی، رمزنگاری‌شده و کاملاً آفلاین برای کسانی که واقعاً به زندگی دیجیتال خود اهمیت می‌دهند. بدون ابر، بدون ردیابی، بدون سازش.",
     hero_download: "دانلود برای ویندوز",
     hero_github: "مشاهده در گیت‌هاب",
+    features_title: "ویژگی‌ها",
+    features_sub: "هر چیزی که لازم داری. هیچ چیز اضافه‌ای.",
     feat1_title: "رمزنگاری در سطح نظامی",
     feat1_desc: "رمزنگاری احراز هویت‌شده AES-256-GCM با مشتق‌سازی کلید PBKDF2-SHA256 (۳۹۰,۰۰۰ تکرار). رمزهای شما غیرقابل خواندن هستند — حتی اگر کسی فایل را بدزدد.",
-    feat2_title: "رابط کاربری مدرن سایبری",
-    feat2_desc: "یک رابط تیره سایبری با انیمیشن‌های نرم، نشانگر زنده امنیت، و چیدمان کارتی تمیز. بدون ایموجی — فقط آیکون‌های SVG.",
+    feat2_title: "کد بازیابی",
+    feat2_desc: "کد ۲۴ کاراکتری که اگر رمز اصلی را فراموش کردی، دسترسی را برمی‌گرداند. در فایل جداگانه رمزنگاری‌شده ذخیره می‌شود.",
     feat3_title: "امتیاز امنیت هوشمند",
-    feat3_desc: "در یک نگاه ببینید کدام رمزها قوی، متوسط یا ضعیف هستند. با تولیدکننده داخلی اصلاحشان کنید یا همان‌جا به‌روزشان کنید.",
+    feat3_desc: "در یک نگاه ببینید کدام رمزها قوی، متوسط یا ضعیف هستند. تشخیص رمز تکراری وقتی رمز دوباره استفاده شده هشدار می‌دهد.",
     feat4_title: "تولیدکننده داخلی",
     feat4_desc: "رمزهای عبور تصادفی رمزنگاری‌شده تا ۶۴ کاراکتر تولید کنید. بدون ابزار خارجی. بدون وب‌سایت‌های مشکوک.",
-    feat5_title: "سطل زباله و علاقه‌مندی‌ها",
-    feat5_desc: "حذف نرم با امکان بازیابی. رمزهای مهم را ستاره‌دار کنید. بر اساس نام، تاریخ یا قدرت مرتب کنید. فیلتر علاقه‌مندی‌ها فوری.",
-    feat6_title: "دو زبانه",
-    feat6_desc: "پشتیبانی کامل انگلیسی و فارسی با چیدمان راست‌به‌چپ. هر زمان بخواهید عوض کنید — انتخاب شما ذخیره می‌شود.",
+    feat5_title: "URL + باز کردن سایت",
+    feat5_desc: "برای هر رمز آدرس ذخیره کنید و با یک کلیک باز کنید. جستجو در URL، سایت، کاربر یا دسته.",
+    feat6_title: "به‌روزرسانی خودکار",
+    feat6_desc: "بررسی به‌روزرسانی داخلی با دانلود و نصب یک‌کلیکی. بدون ترک برنامه به‌روز بمانید.",
     sec_title: "زیر کاپوت",
     sec_sub: "رمزنگاری واقعی، نه شعارهای تبلیغاتی",
     tech_cipher: "رمزنگاری",
@@ -393,14 +656,62 @@ const I18N = {
     tech_iter: "تکرار KDF",
     tech_offline: "آفلاین",
     tech_cloud: "تماس ابری",
-    tech_vault: "گاوصندوق محلی",
+    tech_vault: "گاوصندوق + بازیابی",
+    changelog_title: "تاریخچه تغییرات",
+    changelog_sub: "چه چیز جدیدی در هر نسخه",
+    chg1: "فیلد URL + دکمه باز کردن سایت",
+    chg2: "تشخیص رمز تکراری با گزینه ذخیره",
+    chg3: "نمایش آخرین تغییر + گزینه مرتب‌سازی",
+    chg4: "نوار جستجوی بهتر با دکمه پاک کردن و جستجو در URL",
+    chg5: "کد بازیابی در فایل جداگانه recovery.json",
+    chg6: "به‌روزرسانی خودکار: دانلود و نصب از داخل برنامه",
+    chg7: "بسته‌بندی _internal برای اجرای سریع‌تر",
+    chg8: "کپی نام کاربری و رمز عبور جداگانه",
+    chg9: "سطل زباله با بازیابی (حذف نرم)",
+    chg10: "علاقه‌مندی‌ها — ستاره‌دار و فیلتر",
+    chg11: "تشخیص خودکار آیکون (SVG)",
+    chg12: "نشانگر قدرت رمز",
+    chg13: "انیمیشن نمایش رمز با شمارش معکوس",
+    chg14: "بخش درباره با لایسنس MIT",
+    chg15: "انتشار اولیه",
+    chg16: "AES-256-GCM + PBKDF2-SHA256",
+    chg17: "پشتیبانی انگلیسی و فارسی",
+    chg18: "گاوصندوق محلی رمزنگاری‌شده",
+    chg19: "تولیدکننده رمز عبور",
+    chg20: "بررسی به‌روزرسانی از طریق version.json",
+    req_title: "پیش‌نیازهای سیستم",
+    req_sub: "چیزی که برای اجرای Master Password لازم دارید",
+    req_min: "حداقل",
+    req_os: "ویندوز ۱۰ (۶۴ بیت)",
+    req_ram: "۴ گیگابایت رم",
+    req_disk: "۱۰۰ مگابایت فضای خالی",
+    req_webview: "WebView2 Runtime",
+    req_rec: "توصیه‌شده",
+    req_os2: "ویندوز ۱۱ (۶۴ بیت)",
+    req_ram2: "۸ گیگابایت رم",
+    req_disk2: "۲۰۰ مگابایت فضای خالی",
+    req_webview2: "WebView2 (از پیش نصب‌شده)",
+    faq_title: "سوالات متداول",
+    faq_sub: "سوالات پرتکرار",
+    faq1_q: "آیا داده‌های من واقعاً امن هستند؟",
+    faq1_a: "بله. همه‌چیز با AES-256-GCM و کلیدی که از رمز عبور اصلی شما با PBKDF2 و ۳۹۰,۰۰۰ تکرار مشتق می‌شود، رمزنگاری می‌شود. کلید هرگز از کامپیوتر شما خارج نمی‌شود.",
+    faq2_q: "اگر رمز عبور اصلی را فراموش کنم چه؟",
+    faq2_a: "از کد بازیابی استفاده کنید. کد ۲۴ کاراکتری که موقع راه‌اندازی ساخته و در فایل جداگانه recovery.json ذخیره می‌شود. اگر هر دو را گم کنید، داده‌ها غیرقابل بازیابی هستند.",
+    faq3_q: "آیا آفلاین کار می‌کند؟",
+    faq3_a: "بله. Master Password ۱۰۰٪ آفلاین کار می‌کند. تنها تماس شبکه، بررسی اختیاری به‌روزرسانی است. هیچ داده‌ای به هیچ‌جا ارسال نمی‌شود.",
+    faq4_q: "داده‌های من کجا ذخیره می‌شود؟",
+    faq4_a: "در دو فایل: %USERPROFILE%\\.master_password\\vault.json (گاوصندوق رمزنگاری‌شده) و recovery.json (بازیابی رمزنگاری‌شده). از هر جای دیگر پشتیبان بگیرید.",
+    faq5_q: "آیا رایگان است؟",
+    faq5_a: "بله. Master Password با لایسنس MIT و کاملاً رایگان است. بدون اشتراک، بدون نسخه پرمیوم، بدون تبلیغات.",
+    faq6_q: "به‌روزرسانی خودکار چطور کار می‌کند؟",
+    faq6_a: "تنظیمات → بررسی به‌روزرسانی → بررسی به‌روزرسانی را باز کنید. اگر نسخه جدید موجود بود، روی دانلود و نصب به‌روزرسانی کلیک کنید. برنامه installer را دانلود می‌کند، بی‌صدا اجرا می‌کند و بسته می‌شود.",
     cta_title: "آماده‌اید رمزهایتان را پس بگیرید؟",
-    cta_sub: "Master Password نسخه ۱.۱.۰ را برای ویندوز دانلود کنید و از مدیر رمز عبوری استفاده کنید که به حریم خصوصی شما احترام می‌گذارد.",
+    cta_sub: "Master Password نسخه ۱.۱.۱ را برای ویندوز دانلود کنید و از مدیر رمز عبوری استفاده کنید که به حریم خصوصی شما احترام می‌گذارد.",
     cta_download: "دانلود Setup.exe",
     cta_docs: "مستندات",
     footer_app: "Master Password App",
     footer_by: "توسط",
-    footer_sub: "نسخه ۱.۱.۰ - بدون ابر، بدون ردیابی، بدون مزخرفات."
+    footer_sub: "نسخه ۱.۱.۱ - بدون ابر، بدون ردیابی، بدون مزخرفات."
   }
 };
 
@@ -431,6 +742,11 @@ function setLang(lang) {
   currentLang = lang;
   try { localStorage.setItem('mp_site_lang', lang); } catch(e) {}
   applyLang();
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
 }
 
 document.getElementById('brandMark').innerHTML = SVG_ICONS.lock;
