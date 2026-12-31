@@ -7,17 +7,35 @@
 A local, encrypted, offline password manager built for people who actually care about their digital lives.
 No cloud. No tracking. No compromises.
 
-**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License · **v1.1.1**
+**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License · **v1.1.1 (Final)**
 
 [![Version](https://img.shields.io/badge/version-1.1.1-8b5cf6?style=for-the-badge)](https://github.com/Morteza-Sayadi/Master-Password/releases)
+[![Status](https://img.shields.io/badge/status-complete-2de2a6?style=for-the-badge)]()
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
-[![Encryption](https://img.shields.io/badge/AES--256--GCM-encrypted-2de2a6?style=for-the-badge&logo=letsencrypt&logoColor=white)]()
-[![Offline](https://img.shields.io/badge/100%25-offline-a78bfa?style=for-the-badge)]()
+[![Encryption](https://img.shields.io/badge/AES--256--GCM-encrypted-a78bfa?style=for-the-badge&logo=letsencrypt&logoColor=white)]()
+[![Offline](https://img.shields.io/badge/100%25-offline-06b6d4?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
 **English** · [فارسی](#-نسخه-فارسی)
 
 </div>
+
+---
+
+## Project Complete
+
+Master Password is **finished**. Every feature a password manager needs is here — and nothing it doesn't.
+
+| What it does | How it does it |
+|---|---|
+| Stores your passwords | Locally, encrypted with AES-256-GCM |
+| Protects them | PBKDF2-SHA256, 390,000 iterations |
+| Recovers them | 24-character recovery code |
+| Updates itself | One-click download and install |
+| Speaks your language | English and Persian, with RTL |
+| Stays yours | Zero cloud, zero tracking, zero telemetry |
+
+No roadmap. No "coming soon". This is it.
 
 ---
 
@@ -69,11 +87,9 @@ Most password managers want your data on their servers. Master Password doesn't.
 
 ## Download
 
-Head to the [**Releases**](https://github.com/Morteza-Sayadi/Master-Password/releases) page.
-
 | File | Description |
 |---|---|
-| **`MasterPassword-Setup.exe`** | Windows installer (recommended) |
+| **[MasterPassword-Setup.exe](https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.1/MasterPassword-Setup.exe)** | Windows installer (recommended) |
 | `MasterPassword.zip` | Portable folder with `_internal` |
 
 **Requirements:** Windows 10 or 11 · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
@@ -142,7 +158,7 @@ Every credential is encrypted before it touches disk. The decryption key exists 
 
 ## Changelog
 
-### v1.1.1
+### v1.1.1 (Final)
 - URL field + Open Site button
 - Duplicate password detection with "Save Anyway"
 - Last modified timestamp and sort option
@@ -175,6 +191,14 @@ Every credential is encrypted before it touches disk. The decryption key exists 
 
 ---
 
+## What's Next
+
+Nothing. Master Password is complete.
+
+The only future work is a mobile version (BeeWare) — but that's a separate project, not an update to this one.
+
+---
+
 ## Feedback
 
 Found a bug? Have an idea? Open an [issue](https://github.com/Morteza-Sayadi/Master-Password/issues) — I read every single one.
@@ -199,6 +223,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 **Master Password App By Morteza Sayadi | MIT License**
 
+**Project complete.**
+
 </div>
 
 ---
@@ -213,9 +239,26 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 یک مدیر رمز عبور محلی، رمزنگاری‌شده و کاملاً آفلاین برای کسانی که واقعاً به زندگی دیجیتال خود اهمیت می‌دهند.
 بدون ابر. بدون ردیابی. بدون سازش.
 
-**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)** · لایسنس MIT · **نسخه ۱.۱.۱**
+**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)** · لایسنس MIT · **نسخه ۱.۱.۱ (نهایی)**
 
 [English](#master-password) · **فارسی**
+
+---
+
+## پروژه تمام شد
+
+Master Password **تمام شد**. هر قابلیتی که یک مدیر رمز عبور لازم داره اینجاست — و هیچ چیز اضافه‌ای نداره.
+
+| کار | چطور |
+|---|---|
+| ذخیره رمزها | محلی، رمزنگاری‌شده با AES-256-GCM |
+| محافظت | PBKDF2-SHA256، ۳۹۰,۰۰۰ تکرار |
+| بازیابی | کد ۲۴ کاراکتری |
+| به‌روزرسانی | دانلود و نصب یک‌کلیکی |
+| زبان | انگلیسی و فارسی با RTL |
+| مالکیت | بدون ابر، بدون ردیابی، بدون تلمتری |
+
+بدون نقشه راه. بدون «به‌زودی». همین.
 
 ---
 
@@ -267,11 +310,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## دانلود
 
-به صفحه [**Releases**](https://github.com/Morteza-Sayadi/Master-Password/releases) برو.
-
 | فایل | توضیح |
 |---|---|
-| **`MasterPassword-Setup.exe`** | نصب‌کننده ویندوز (توصیه‌شده) |
+| **[MasterPassword-Setup.exe](https://github.com/Morteza-Sayadi/Master-Password/releases/download/Release_v1.1.1/MasterPassword-Setup.exe)** | نصب‌کننده ویندوز (توصیه‌شده) |
 | `MasterPassword.zip` | نسخه پرتابل با `_internal` |
 
 **پیش‌نیاز:** ویندوز ۱۰ یا ۱۱ · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
@@ -340,7 +381,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## تاریخچه تغییرات
 
-### نسخه ۱.۱.۱
+### نسخه ۱.۱.۱ (نهایی)
 - فیلد URL + دکمه باز کردن سایت
 - تشخیص رمز تکراری با گزینه «با این حال ذخیره کن»
 - نمایش آخرین تغییر + گزینه مرتب‌سازی
@@ -373,6 +414,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
+## بعدش چی؟
+
+هیچی. Master Password تمام شد.
+
+تنها کار آینده، نسخه موبایل (BeeWare) است — که یک پروژه جداست، نه آپدیت این پروژه.
+
+---
+
 ## بازخورد
 
 باگی پیدا کردی؟ ایده‌ای داری؟ یک [issue](https://github.com/Morteza-Sayadi/Master-Password/issues) باز کن — همه را می‌خوانم.
@@ -390,6 +439,8 @@ Copyright (c) 2025 Morteza Sayadi
 <div align="center">
 
 **Master Password App By Morteza Sayadi | MIT License**
+
+**پروژه تمام شد.**
 
 </div>
 
